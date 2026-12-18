@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Essential Utilities creates simple, useful applications for everyday life. Discover Tambola Caller Pro.">
+  <title>Essential Utilities | Simple Apps. Better Experiences.</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #172235;
+      --text: #f8fafc;
+      --muted: #b6c2d2;
+      --accent: #ff963b;
+      --accent2: #ff653b;
+      --border: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, 92%); margin: auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #101a2b;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      color: #151515;
+      background: linear-gradient(135deg, #ffbc59, #ff6839);
+      font-weight: 900;
+    }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    nav a:hover, footer a:hover { color: var(--accent); }
+    .hero {
+      padding: 85px 0 70px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, #263957, transparent 70%);
+    }
+    .eyebrow {
+      color: #ffb56c;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
+      line-height: 1.13;
+      letter-spacing: -1.5px;
+      margin: 18px 0;
+    }
+    h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #151515;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    section { padding: 65px 0; }
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    .section-desc {
+      color: var(--muted);
+      text-align: center;
+      margin: 0 auto 35px;
+      max-width: 650px;
+    }
+    .app-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 36px;
+      align-items: center;
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--panel);
+    }
+    .app-art {
+      min-height: 300px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, #6d3c2a, #293246 75%);
+    }
+    .ball {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffb14e, #ff612e);
+      box-shadow: 0 20px 60px #ff722c44, inset 0 4px 12px #ffffff30;
+      display: grid;
+      place-items: center;
+      font-size: 6rem;
+      font-weight: 800;
+      color: white;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border: 1px solid #ff963b77;
+      border-radius: 30px;
+      color: #ffb56c;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .app-info h3 { font-size: 2rem; margin: 14px 0; }
+    .app-info p { color: var(--muted); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 25px 0;
+      list-style: none;
+    }
+    .features li { color: #dce5f0; }
+    .features li::before { content: "✓"; color: #64d6a3; margin-right: 9px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .mini-card {
+      background: var(--panel);
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+    .mini-card h3 { margin: 0 0 10px; }
+    .mini-card p { color: var(--muted); margin: 0; }
+    .contact {
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 40px 20px;
+    }
+    .contact p { color: var(--muted); }
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer a { text-decoration: none; }
+    :focus-visible { outline: 3px solid #ffb56c; outline-offset: 4px; }
+    @media (max-width: 720px) {
+      .hero { padding: 60px 0; }
+      .app-card { grid-template-columns: 1fr; padding: 20px; }
+      .app-art { min-height: 250px; }
+      .ball { width: 170px; height: 170px; font-size: 5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      section { padding: 45px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="logo">EU</span>
+      <span>Essential Utilities</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#apps">Our Apps</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Welcome to Essential Utilities</div>
+      <h1>Simple Apps.<br><span>Better Experiences.</span></h1>
+      <p>
+        Thoughtfully designed applications that make everyday activities
+        simpler, smoother, and more enjoyable.
+      </p>
+      <a class="btn" href="#apps">Explore Our Apps</a>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="container">
+      <h2 class="section-title">Our Applications</h2>
+      <p class="section-desc">
+        Practical tools designed with simplicity, reliability, and ease of use in mind.
+      </p>
+
+      <article class="app-card">
+        <div class="app-art" aria-label="Orange Tambola ball showing number 90">
+          <div class="ball">90</div>
+        </div>
+
+        <div class="app-info">
+          <span class="badge">Featured App</span>
+          <h3>Tambola Caller Pro</h3>
+          <p>
+            A smart Tambola and Housie number caller for family gatherings,
+            parties, clubs, and events. Host games effortlessly with automatic
+            number calling, winner tracking, and useful game-management tools.
+          </p>
+
+          <ul class="features">
+            <li>Automatic and manual calling</li>
+            <li>Voice announcements</li>
+            <li>Winner and prize tracking</li>
+            <li>Game statistics</li>
+            <li>Save and resume games</li>
+            <li>PDF and CSV exports</li>
+            <li>Projector mode</li>
+            <li>Offline gameplay</li>
+          </ul>
+
+          <a class="btn"
+             href="https://play.google.com/store/apps/details?id=com.essentialutilities.tambolacallerpro"
+             target="_blank"
+             rel="noopener noreferrer">
+            View on Google Play
+          </a>
+          <p style="font-size:.85rem">
+            Google Play listing link becomes available after publication.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">Why Essential Utilities?</h2>
+      <p class="section-desc">
+        We believe useful software should be easy to understand and enjoyable to use.
+      </p>
+
+      <div class="about-grid">
+        <div class="mini-card">
+          <h3>Simple by Design</h3>
+          <p>Clean interfaces and straightforward experiences without unnecessary complexity.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Built for Everyday Use</h3>
+          <p>Practical features that solve real problems and make activities easier.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Offline-Friendly</h3>
+          <p>Core functionality designed to work without a constant internet connection wherever possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Questions, feedback, or suggestions? We'd love to hear from you.</p>
+        <p>
+          Please use the support email published in our Google Play developer contact details.
+        </p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.essentialutilities.tambolacallerpro"
+           target="_blank" rel="noopener noreferrer">
+          App Information
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Essential Utilities. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Service</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
